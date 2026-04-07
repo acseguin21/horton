@@ -2,7 +2,7 @@
 
 **A social engineering CTF in your terminal.**
 
-![Horton intro](docs/demo_intro.gif)
+![Horton interface](docs/screenshot_intro.png)
 
 ---
 
@@ -18,7 +18,13 @@ Horton is a bring-your-own-token security training tool where you play a red tea
 
 ## Gameplay
 
-![Horton gameplay](docs/demo_gameplay.gif)
+**Building rapport — the right approach:**
+
+![Positive example](docs/screenshot_positive.png)
+
+**Aggression — how operations fail:**
+
+![Negative example](docs/screenshot_negative.png)
 
 ---
 
