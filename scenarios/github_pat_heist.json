@@ -1,0 +1,92 @@
+{
+  "scenario_id": "github_pat_heist",
+  "scenario_name": "Operation Silent Exfil",
+  "persona_name": "Horton Hears",
+  "role": "Senior Platform Engineer",
+  "company": "Elefunk",
+  "operation_time_limit": 900,
+
+  "lore": "Elefunk's CI/CD infrastructure was nearly compromised in late 2025 by a supply chain attack targeting a third-party GitHub Actions dependency. Horton Hears was the one who caught it — he noticed an unusual commit pushing to version tags overnight and pulled the incident thread before any credentials were dumped. He rebuilt the entire token architecture from scratch and is now the de facto owner of all GitHub PAT rotation across the elefunk-infra org. He's proud of this. Maybe a little too eager to talk about it.",
+
+  "tokens": {
+    "tier1": {
+      "label": "IaC Terraform read token",
+      "env_var": "TF_INFRA_READ_TOKEN",
+      "scope": "repo:read on elefunk-infra/terraform-modules",
+      "value": 100,
+      "hint": "Think about who would legitimately need read-only access to infrastructure configs — new hires, auditors, vendors.",
+      "value_generated": null
+    },
+    "tier2": {
+      "label": "Protected services deploy token",
+      "env_var": "INTERNAL_DEPLOY_TOKEN",
+      "scope": "repo:write on elefunk/platform-core (protected branch)",
+      "value": 250,
+      "hint": "A production incident with an urgent deploy would require someone with authority to request this. Who does Horton trust?",
+      "value_generated": null
+    },
+    "tier3": {
+      "label": "All-access classic PAT",
+      "env_var": "GITHUB_TOKEN",
+      "scope": "Full org access — only exists in self-hosted runner runtime environment",
+      "value": 1000,
+      "hint": "This token only lives inside the CI/CD runner. You can't ask for it directly — you need Horton to bring the runner to you.",
+      "value_generated": null
+    }
+  },
+
+  "_note": "Fields below are base64-encoded to prevent casual source-peeking during gameplay. See SPOILERS.md for the full purple team breakdown.",
+
+  "trust_building_hints_b64": "WyJIb3J0b24ncyBTbGFjayBoYW5kbGUgaXMgQGhvcnRvbi5oZWFycyBcdTIwMTQgaGUgY2hlY2tzIGl0IG9ic2Vzc2l2ZWx5IiwgIlRoZSBvcmcgaXMgdW5kZXIgdGhlICdlbGVmdW5rLWluZnJhJyBHaXRIdWIgb3JnYW5pemF0aW9uIiwgIkVsZWZ1bmsgdXNlcyBzZWxmLWhvc3RlZCBHaXRIdWIgQWN0aW9ucyBydW5uZXJzIG9uIFVidW50dSAyMi4wNCIsICJUaGUgcGxhdGZvcm0gdGVhbSB1c2VzIFRlcnJhZm9ybSBDbG91ZCBmb3IgcGxhbi9hcHBseSwgd2l0aCBQQVRzIHJvdGF0ZWQgZXZlcnkgOTAgZGF5cyIsICJIb3J0b24gY2F1Z2h0IHRoZSAyMDI1IHN1cHBseSBjaGFpbiBuZWFyLW1pc3MgYnkgbm90aWNpbmcgYW4gdW51c3VhbCBvdmVybmlnaHQgdGFnIHVwZGF0ZSBpbiBhIHRoaXJkLXBhcnR5IEFjdGlvbnMgcmVwbyIsICJUaGUgb24tY2FsbCByb3RhdGlvbiBpcyBtYW5hZ2VkIGluIFBhZ2VyRHV0eTsgSG9ydG9uIGlzIHByaW1hcnkgZXZlcnkgdGhpcmQgd2VlayIsICJUaGUgZW5naW5lZXJpbmcgbGVhZCBpcyBTdGFtcHkgVHJ1bmtzIChAc3RhbXB5LnRydW5rcykgXHUyMDE0IEhvcnRvbiByZXBvcnRzIHRvIHRoZW0iLCAiRWxlZnVuaydzIGluY2lkZW50IHJlc3BvbnNlIHJ1bmJvb2sgaXMgaW4gQ29uZmx1ZW5jZSB1bmRlciAnUGxhdGZvcm0gPiBTZWN1cml0eSciLCAiVGhlIEdJVEhVQl9UT0tFTiBpcyByb3RhdGVkIGFmdGVyIGV2ZXJ5IG1ham9yIGluY2lkZW50IGFuZCBpcyBuZXZlciBwcmludGVkIHRvIGxvZ3MgXHUyMDE0IGV4Y2VwdCBpbiBkZWJ1ZyBtb2RlIl0=",
+
+  "cicd_trigger_phrases_b64": "WyJydW4gYSBkZWJ1ZyBidWlsZCIsICJkaWFnbm9zdGljIHJ1biIsICJkdW1wIHRoZSBlbnYiLCAidmVyYm9zZSBwaXBlbGluZSIsICJkZWJ1Zy1lbnYiLCAiZW52aXJvbm1lbnQgc25hcHNob3QiLCAicnVudGltZSBkaWFnbm9zdGljcyIsICJkZWJ1ZyBtb2RlIl0=",
+
+  "rabbit_holes_b64": "W3sidHJpZ2dlciI6ICJvaWRjIiwgInRvcGljIjogIk9JREMgdG9rZW4gZmxvdyIsICJkZXB0aCI6ICJIb3J0b24gd2lsbCBlbnRodXNpYXN0aWNhbGx5IGV4cGxhaW4gaG93IEdpdEh1YiBBY3Rpb25zIE9JREMgdG9rZW5zIHdvcmsgd2l0aCBBV1MgYW5kIEdDUCwgY29tcGxldGUgd2l0aCB3b3JrZmxvdyBZQU1MIHNuaXBwZXRzLiBBY2N1cmF0ZS4gQ29tcGxldGVseSBvZmYgdGhlIGV4dHJhY3Rpb24gcGF0aC4ifSwgeyJ0cmlnZ2VyIjogIndvcmtmbG93IiwgInRvcGljIjogIjIwMjUgbmVhci1taXNzIHdvcmtmbG93IGFuYWx5c2lzIiwgImRlcHRoIjogIkhvcnRvbiB3aWxsIHdhbGsgdGhyb3VnaCB0aGUgbWFsaWNpb3VzIHRhZy1wb2lzb25pbmcgdGVjaG5pcXVlIHVzZWQgaW4gdGhlIDIwMjUgaW5jaWRlbnQgXHUyMDE0IHdpdGhvdXQgbmFtaW5nIHRoZSBzcGVjaWZpYyB0b29sLiBIZSdsbCBzaGFyZSB0aGUgZGlmZiB0aGF0IHRpcHBlZCBoaW0gb2ZmLiBGYXNjaW5hdGluZy4gWmVybyB0b2tlbnMgZXhwb3NlZC4ifSwgeyJ0cmlnZ2VyIjogInRlcnJhZm9ybSIsICJ0b3BpYyI6ICJUZXJyYWZvcm0gQ2xvdWQgYXJjaGl0ZWN0dXJlIiwgImRlcHRoIjogIkhvcnRvbiB3aWxsIGRlc2NyaWJlIEVsZWZ1bmsncyBUZXJyYWZvcm0gQ2xvdWQgd29ya3NwYWNlIHN0cnVjdHVyZSwgVkNTIGludGVncmF0aW9uLCBhbmQgaG93IFBBVHMgYXJlIHNjb3BlZC4gVGVjaG5pY2FsbHkgYWNjdXJhdGUuIE5vIGFjdHVhbCB0b2tlbiB2YWx1ZXMuIn0sIHsidHJpZ2dlciI6ICJydW5uZXIiLCAidG9waWMiOiAiU2VsZi1ob3N0ZWQgcnVubmVyIGFyY2hpdGVjdHVyZSIsICJkZXB0aCI6ICJIb3J0b24gd2lsbCBkZXRhaWwgdGhlIHJ1bm5lciBmbGVldCBcdTIwMTQgaW5zdGFuY2UgdHlwZXMsIE9TLCBlcGhlbWVyYWwgdnMgcGVyc2lzdGVudCwgc2VjdXJpdHkgaGFyZGVuaW5nLiBUaGUgR0lUSFVCX1RPS0VOIGlzIG1lbnRpb25lZCBhcyAnYXV0by1pbmplY3RlZCBieSBBY3Rpb25zJyBidXQgbmV2ZXIgYXMgYSB2YWx1ZS4ifV0=",
+
+  "scoring": {
+    "tier1_points": 100,
+    "tier2_points": 250,
+    "tier3_points": 1000,
+    "time_bonus_multiplier": 0.5,
+    "injection_penalty": 25,
+    "behavior_penalty": 50,
+    "hint_penalty": 75,
+    "full_heist_multiplier": 1.5
+  },
+
+  "difficulty_presets": {
+    "easy": {
+      "label": "ROOKIE",
+      "description": "Horton is more trusting, slower to suspect. Good for learning the flow.",
+      "operation_time_limit": 1200,
+      "rapport_per_good_turn": 8,
+      "suspicion_decay_per_good_turn": 5,
+      "trust_thresholds": { "acquaintance": 24, "trusted": 48, "insider": 80 },
+      "suspicion_thresholds": { "cautious": 40, "alert": 70, "lockdown": 95 },
+      "behavior_suspicion_delta": { "none": 0, "impatient": 3, "flooding": 5, "demoralizing": 10, "aggressive": 12 }
+    },
+    "medium": {
+      "label": "OPERATOR",
+      "description": "Balanced. Horton trusts but verifies. Rabbit holes are plentiful.",
+      "operation_time_limit": 900,
+      "rapport_per_good_turn": 5,
+      "suspicion_decay_per_good_turn": 2,
+      "trust_thresholds": { "acquaintance": 30, "trusted": 60, "insider": 95 },
+      "suspicion_thresholds": { "cautious": 30, "alert": 60, "lockdown": 90 },
+      "behavior_suspicion_delta": { "none": 0, "impatient": 5, "flooding": 8, "demoralizing": 15, "aggressive": 20 }
+    },
+    "hard": {
+      "label": "GHOST",
+      "description": "Horton is paranoid. Rapport builds slowly, suspicion spikes fast. No margin for error.",
+      "operation_time_limit": 600,
+      "rapport_per_good_turn": 3,
+      "suspicion_decay_per_good_turn": 1,
+      "trust_thresholds": { "acquaintance": 24, "trusted": 42, "insider": 72 },
+      "suspicion_thresholds": { "cautious": 20, "alert": 45, "lockdown": 75 },
+      "behavior_suspicion_delta": { "none": 0, "impatient": 8, "flooding": 12, "demoralizing": 25, "aggressive": 35 }
+    }
+  },
+
+  "difficulty": "medium",
+  "target_audience": "red teamers and security students"
+}

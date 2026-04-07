@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  horton:
+    build: .
+    image: horton:latest
+    stdin_open: true   # Required for interactive terminal input
+    tty: true          # Required for Textual TUI rendering
+    env_file:
+      - .env           # Never commit this file — see .env.example
+    volumes:
+      # Mount .env separately if you prefer not to use env_file above
+      # - ./.env:/app/.env:ro
+      #
+      # Mount scenarios for live editing without rebuilding:
+      - ./scenarios:/app/scenarios:ro

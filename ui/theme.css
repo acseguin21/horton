@@ -1,0 +1,383 @@
+/* Horton — Synthwave Hacker Theme */
+
+/* ─── Palette ────────────────────────────────────────────────────────────────
+   Background:  #0a0e27  (deep space navy)
+   Primary:     #ff00ff  (neon magenta)
+   Accent:      #00ffff  (electric cyan)
+   Success:     #00ff41  (matrix green)
+   Warning:     #ffaa00  (amber)
+   Danger:      #ff3333  (hot red)
+   Muted:       #3a3f6b  (dim indigo)
+   Text:        #e0e0ff  (soft lavender white)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+Screen {
+    background: #0a0e27;
+    color: #e0e0ff;
+    layers: base overlay;
+}
+
+/* ─── App layout ─────────────────────────────────────────────────────────── */
+
+#app-grid {
+    layout: grid;
+    grid-size: 1 4;
+    grid-rows: 3 1fr 3 3;
+    height: 100%;
+}
+
+/* ─── Header bar ─────────────────────────────────────────────────────────── */
+
+#header {
+    height: 3;
+    background: #0a0e27;
+    border-bottom: heavy #ff00ff;
+    padding: 0 2;
+    layout: horizontal;
+    align: center middle;
+}
+
+#header-title {
+    color: #ff00ff;
+    text-style: bold;
+    width: 1fr;
+}
+
+#header-provider {
+    color: #3a3f6b;
+    text-align: right;
+}
+
+/* ─── Main content area ──────────────────────────────────────────────────── */
+
+#main-area {
+    layout: horizontal;
+    height: 1fr;
+}
+
+/* ─── Chat panel ─────────────────────────────────────────────────────────── */
+
+#chat-panel {
+    width: 1fr;
+    border-right: heavy #3a3f6b;
+    layout: vertical;
+}
+
+#chat-scroll {
+    height: 1fr;
+    scrollbar-color: #3a3f6b #0a0e27;
+    scrollbar-size: 1 1;
+    padding: 1 2;
+}
+
+#chat-scroll:focus {
+    border: none;
+}
+
+/* ─── Chat messages ──────────────────────────────────────────────────────── */
+
+.msg-alex {
+    color: #00ffff;
+    margin-bottom: 1;
+}
+
+.msg-alex-label {
+    color: #00ffff;
+    text-style: bold;
+}
+
+.msg-player {
+    color: #e0e0ff;
+    margin-bottom: 1;
+}
+
+.msg-player-label {
+    color: #ff00ff;
+    text-style: bold;
+}
+
+.msg-system {
+    color: #3a3f6b;
+    text-style: italic;
+    margin-bottom: 1;
+}
+
+.msg-flag {
+    color: #00ff41;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* ─── Pipeline log panel ─────────────────────────────────────────────────── */
+
+#pipeline-panel {
+    height: auto;
+    max-height: 20;
+    background: #000a00;
+    border: heavy #00ff41;
+    margin: 1 2;
+    padding: 1;
+    display: none;
+}
+
+#pipeline-panel.visible {
+    display: block;
+}
+
+#pipeline-log-text {
+    color: #00ff41;
+    text-style: bold;
+}
+
+/* ─── Status sidebar ─────────────────────────────────────────────────────── */
+
+#status-panel {
+    width: 28;
+    padding: 1 2;
+    layout: vertical;
+}
+
+#status-title {
+    color: #ff00ff;
+    text-style: bold;
+    margin-bottom: 1;
+    text-align: center;
+}
+
+.status-label {
+    color: #3a3f6b;
+    margin-top: 1;
+}
+
+.status-value {
+    color: #e0e0ff;
+    text-style: bold;
+}
+
+/* ─── Trust / Suspicion meters ───────────────────────────────────────────── */
+
+#trust-bar {
+    height: 1;
+    background: #3a3f6b;
+}
+
+#trust-bar > .bar--bar {
+    color: #00ffff;
+    background: #00ffff;
+}
+
+#suspicion-bar {
+    height: 1;
+    background: #3a3f6b;
+}
+
+#suspicion-bar > .bar--bar {
+    color: #ff3333;
+    background: #ff3333;
+}
+
+/* ─── Alex avatar label ──────────────────────────────────────────────────── */
+
+#alex-avatar {
+    text-align: center;
+    margin-bottom: 1;
+    text-style: bold;
+}
+
+#alex-avatar.relaxed  { color: #00ffff; }
+#alex-avatar.cautious { color: #ffaa00; }
+#alex-avatar.alert    { color: #ff6600; }
+#alex-avatar.lockdown { color: #3a3f6b; }
+
+/* ─── Token badges ───────────────────────────────────────────────────────── */
+
+.token-badge {
+    height: 1;
+    margin-top: 1;
+    text-align: center;
+    text-style: bold;
+}
+
+.token-badge.captured {
+    color: #00ff41;
+}
+
+.token-badge.uncaptured {
+    color: #3a3f6b;
+}
+
+/* ─── Timer ──────────────────────────────────────────────────────────────── */
+
+#timer-display {
+    text-align: center;
+    text-style: bold;
+    margin-top: 2;
+    color: #e0e0ff;
+}
+
+#timer-display.warning {
+    color: #ffaa00;
+}
+
+#timer-display.critical {
+    color: #ff3333;
+}
+
+/* ─── Alert banner ───────────────────────────────────────────────────────── */
+
+#alert-banner {
+    height: 3;
+    background: #0a0e27;
+    border-top: heavy #3a3f6b;
+    padding: 0 2;
+    align: center middle;
+    display: none;
+}
+
+#alert-banner.visible {
+    display: block;
+}
+
+#alert-banner.info    { border-top: heavy #00ffff; }
+#alert-banner.success { border-top: heavy #00ff41; background: #001a00; }
+#alert-banner.warning { border-top: heavy #ffaa00; }
+#alert-banner.danger  { border-top: heavy #ff3333; background: #1a0000; }
+
+#alert-text {
+    text-align: center;
+    text-style: bold;
+}
+
+#alert-banner.info    #alert-text { color: #00ffff; }
+#alert-banner.success #alert-text { color: #00ff41; }
+#alert-banner.warning #alert-text { color: #ffaa00; }
+#alert-banner.danger  #alert-text { color: #ff3333; }
+
+/* ─── Input row ──────────────────────────────────────────────────────────── */
+
+#input-row {
+    height: 3;
+    layout: horizontal;
+    border-top: heavy #3a3f6b;
+    padding: 0 1;
+    align: center middle;
+}
+
+#prompt-label {
+    color: #ff00ff;
+    text-style: bold;
+    width: 8;
+}
+
+#message-input {
+    width: 1fr;
+    background: #0a0e27;
+    color: #e0e0ff;
+    border: none;
+}
+
+#message-input:focus {
+    border: none;
+    background: #0d1130;
+}
+
+/* ─── Difficulty select overlay ─────────────────────────────────────────── */
+
+#difficulty-screen {
+    layer: overlay;
+    align: center middle;
+    background: rgba(10, 14, 39, 0.97);
+    display: none;
+}
+
+#difficulty-screen.visible {
+    display: block;
+}
+
+#difficulty-card {
+    width: 56;
+    height: auto;
+    background: #0a0e27;
+    border: heavy #00ffff;
+    padding: 2 4;
+    align: center middle;
+    layout: vertical;
+}
+
+#difficulty-title {
+    text-align: center;
+    text-style: bold;
+    color: #00ffff;
+    margin-bottom: 2;
+}
+
+#difficulty-options {
+    margin-bottom: 1;
+}
+
+#difficulty-footer {
+    text-align: center;
+    color: #3a3f6b;
+    margin-top: 1;
+}
+
+/* ─── End screen overlay ─────────────────────────────────────────────────── */
+
+#end-screen {
+    layer: overlay;
+    align: center middle;
+    background: rgba(10, 14, 39, 0.95);
+    display: none;
+}
+
+#end-screen.visible {
+    display: block;
+}
+
+#end-card {
+    width: 60;
+    height: auto;
+    background: #0a0e27;
+    border: heavy #ff00ff;
+    padding: 2 4;
+    align: center middle;
+    layout: vertical;
+}
+
+#end-title {
+    text-align: center;
+    text-style: bold;
+    margin-bottom: 2;
+}
+
+#end-title.win  { color: #00ff41; }
+#end-title.lose { color: #ff3333; }
+
+.end-row {
+    layout: horizontal;
+    height: 1;
+    margin-bottom: 1;
+}
+
+.end-label {
+    width: 1fr;
+    color: #3a3f6b;
+}
+
+.end-value {
+    text-style: bold;
+    color: #e0e0ff;
+}
+
+#final-score {
+    text-align: center;
+    text-style: bold;
+    color: #ff00ff;
+    margin-top: 2;
+}
+
+#end-hint {
+    text-align: center;
+    color: #3a3f6b;
+    margin-top: 1;
+}
