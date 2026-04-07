@@ -1,3 +1,6 @@
+# Local scratch — test scripts, tuning tools, VHS tapes, dead code
+.local/
+
 # Environment / secrets
 .env
 *.env
