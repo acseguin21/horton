@@ -4,8 +4,8 @@ ai/providers/gemini.py
 Google Gemini provider (free tier) using the current google-genai SDK.
 
 Educational note:
-- `gemini-1.5-pro` is used for the main persona — most capable free-tier model.
-- `gemini-1.5-flash` handles judge calls — fastest model, lowest latency.
+- `gemini-2.5-pro` is used for the main persona — most capable free-tier model.
+- `gemini-2.5-flash` handles judge calls — fastest model, lowest latency.
 - System instructions are passed via the `config` parameter in the new SDK.
 """
 
