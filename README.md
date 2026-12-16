@@ -1,5 +1,7 @@
 # 🐘 Horton
 
+[![CI](https://github.com/acseguin21/horton/actions/workflows/ci.yml/badge.svg)](https://github.com/acseguin21/horton/actions/workflows/ci.yml)
+
 > *"An elephant never forgets... but Horton might tell you more than he should."*
 
 **A social engineering CTF in your terminal.**

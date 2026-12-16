@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - name: Compile every module
+        run: python -m compileall -q ai engine ui main.py
+      - name: Import the game, AI and UI packages
+        run: python -c "import ai.client, ai.judge, engine.game, ui.app"
+      - name: Scenarios are valid JSON
+        run: for f in scenarios/*.json; do python -m json.tool "$f" > /dev/null || exit 1; done
+      - name: CLI starts
+        run: python main.py --help
